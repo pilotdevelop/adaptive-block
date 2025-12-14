@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Карточка товара — адаптив</title>
+<style>
+  :root{
+    --bg:#f8fafc;
+    --card:#ffffff;
+    --primary:#0b64ff;
+    --text:#071022;
+    --muted:#475569;
+    --shadow:rgba(15,23,42,0.06);
+  }
+  *{box-sizing:border-box;transition:0.2s;}
+  body{font-family:Inter, Arial, sans-serif;margin:0;background:var(--bg);color:var(--text);padding:28px}
+  .wrap{max-width:920px;margin:0 auto}
+  .note{color:var(--muted);margin-bottom:16px;font-size:14px}
+
+  .card{
+    display:grid;
+    grid-template-columns:220px 1fr;
+    gap:20px;
+    background:var(--card);
+    padding:20px;
+    border-radius:16px;
+    box-shadow:0 8px 24px var(--shadow);
+    align-items:center;
+    overflow:hidden;
+    position:relative;
+    cursor:pointer;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(15,23,42,0.12);}
+
+  .img{
+    width:100%;height:160px;
+    border-radius:12px;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--text);font-weight:700;
+    font-size:18px;
+    transition:0.3s;
+  }
+  .card:hover .img{transform:scale(1.05);}
+
+  h2{margin:0 0 6px;font-size:20px}
+  p{margin:0;color:var(--muted);line-height:1.5;font-size:14px}
+  .price{font-weight:700;margin-top:10px;font-size:16px}
+
+  .actions{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+  .btn{
+    padding:10px 16px;
+    border-radius:10px;
+    border:0;
+    cursor:pointer;
+    font-weight:600;
+    font-size:14px;
+    transition:0.2s;
+  }
+  .btn.primary{background:var(--primary);color:#fff;box-shadow:0 4px 12px rgba(11,100,255,0.4);}
+  .btn.primary:hover{transform:translateY(-2px);filter:brightness(1.1);}
+  .btn.ghost{background:transparent;border:1px solid #e6eef7;color:var(--text);}
+  .btn.ghost:hover{background:rgba(11,100,255,0.05);border-color:var(--primary);}
+
+  @media(max-width:720px){
+    .card{grid-template-columns:1fr;grid-template-rows:auto;}
+    .img{height:220px}
+  }
+
+  /* Дополнительные анимации */
+  .card::after{
+    content:'';
+    position:absolute;
+    top:0;left:0;
+    width:100%;height:100%;
+    border-radius:16px;
+    background:linear-gradient(135deg,rgba(255,255,255,0.05),rgba(11,100,255,0.05));
+    opacity:0;
+    pointer-events:none;
+    transition:opacity 0.3s;
+  }
+  .card:hover::after{opacity:1;}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <p class="note">Адаптивная карточка товара с современным UI, анимациями и hover-эффектами.</p>
+
+    <article class="card">
+      <div class="img" aria-hidden>Изображение</div>
+      <div>
+        <h2>Услуга: верстка лендинга</h2>
+        <p>Быстрая вёрстка по макету. Адаптив под мобильные устройства, кроссбраузерность, оптимизация изображений.</p>
+        <div class="price">от 3 000 тг</div>
+        <div class="actions">
+          <button class="btn primary" onclick="alert('Показать прайс / заказать')">Заказать</button>
+          <button class="btn ghost" onclick="alert('Показать пример')">Посмотреть пример</button>
+        </div>
+      </div>
+    </article>
+  </div>
+</body>
+</html>
